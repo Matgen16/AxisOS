@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cyan">
+<head>
+  <meta charset="UTF-8" />
+  <title>Axis OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@48,300,0,0&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <canvas id="bgCanvas"></canvas>
+  <div class="bg-glow" id="bgGlow"></div>
+
+  <!-- Status bar -->
+  <header class="statusbar">
+    <div class="statusbar-left">
+      <div class="logo"><span class="icon">deployed_code</span> AXIS</div>
+    </div>
+    <div class="statusbar-center">
+      <span id="clock">--:--</span>
+    </div>
+    <div class="statusbar-right">
+      <div class="volume-widget">
+        <span class="icon" id="volumeIcon">volume_up</span>
+        <div class="vol-bar-wrap"><div class="vol-bar-fill" id="volBarFill"></div></div>
+        <span id="volLabel">--</span>
+      </div>
+      <div class="controller-status" id="controllerStatus">
+        <span class="status-dot"></span>
+        <span class="status-label">No controller</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main carousel area -->
+  <main class="carousel-wrap" id="carouselWrap">
+    <div class="section-label" id="sectionLabel">Home</div>
+
+    <div class="carousel-viewport" id="carouselViewport">
+      <!-- Carousel items — JS positions these absolutely centered -->
+
+      <!-- HOME -->
+      <div class="carousel-item active" data-section="home">
+        <div class="c-card home-card">
+          <div class="c-card-bg" style="background:linear-gradient(135deg,#0d1f2d 0%,#0a2a3a 100%)"></div>
+          <div class="c-card-content">
+            <p class="c-greeting">Good <span id="timeOfDay">evening</span>.</p>
+            <h1 class="c-title">Axis OS</h1>
+            <p class="c-sub">Navigate with your controller</p>
+          </div>
+          <div class="home-icon"><span class="icon">home</span></div>
+        </div>
+      </div>
+
+      <!-- PINNED ITEMS injected here by app.js -->
+
+      <!-- YOUTUBE -->
+      <div class="carousel-item" data-section="youtube">
+        <div class="c-card">
+          <div class="c-card-bg youtube-bg"></div>
+          <div class="c-card-content">
+            <img class="brand-logo" src="https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg" alt="YouTube" />
+            <p class="c-sub">Watch videos &amp; search</p>
+          </div>
+          <div class="c-card-shine"></div>
+          <div class="c-open-hint"><span class="icon" style="font-size:12px">open_in_full</span> Press to open</div>
+        </div>
+      </div>
+
+      <!-- STEAM -->
+      <div class="carousel-item" data-section="steam">
+        <div class="c-card">
+          <div class="c-card-bg steam-bg"></div>
+          <div class="c-card-content">
+            <img class="brand-logo steam-logo" src="https://upload.wikimedia.org/wikipedia/commons/8/83/Steam_icon_logo.svg" alt="Steam" />
+            <p class="c-brand-name">Steam</p>
+            <p class="c-sub">Launch games &amp; Big Picture</p>
+          </div>
+          <div class="c-card-shine"></div>
+          <div class="c-open-hint"><span class="icon" style="font-size:12px">open_in_full</span> Press to open</div>
+        </div>
+      </div>
+
+      <!-- APPS -->
+      <div class="carousel-item" data-section="apps">
+        <div class="c-card">
+          <div class="c-card-bg apps-bg"></div>
+          <div class="c-card-content">
+            <div class="c-card-icon"><span class="icon">grid_view</span></div>
+            <p class="c-brand-name">Apps</p>
+            <p class="c-sub">Your installed applications</p>
+          </div>
+          <div class="c-card-shine"></div>
+          <div class="c-open-hint"><span class="icon" style="font-size:12px">open_in_full</span> Press to open</div>
+        </div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div class="carousel-item" data-section="settings">
+        <div class="c-card">
+          <div class="c-card-bg settings-bg"></div>
+          <div class="c-card-content">
+            <div class="c-card-icon"><span class="icon">settings</span></div>
+            <p class="c-brand-name">Settings</p>
+            <p class="c-sub">Controller, themes, audio</p>
+          </div>
+          <div class="c-card-shine"></div>
+          <div class="c-open-hint"><span class="icon" style="font-size:12px">open_in_full</span> Press to open</div>
+        </div>
+      </div>
+
+    </div><!-- /.carousel-viewport -->
+
+    <div class="carousel-dots" id="carouselDots"></div>
+
+    <button class="carousel-arrow left"  id="arrowLeft"><span class="icon">chevron_left</span></button>
+    <button class="carousel-arrow right" id="arrowRight"><span class="icon">chevron_right</span></button>
+  </main>
+
+  <!-- PANELS -->
+
+  <!-- YOUTUBE panel -->
+  <div class="panel panel-fullscreen" id="panel-youtube">
+    <!-- Slim chrome bar -->
+    <div class="yt-chrome" id="ytChrome">
+      <button class="panel-back yt-chrome-btn" id="back-youtube" title="Back to Axis (B)">
+        <span class="icon">arrow_back</span>
+      </button>
+      <div class="yt-chrome-divider"></div>
+      <button class="yt-chrome-btn" id="yt-go-back" title="Browser Back (LB)">
+        <span class="icon">chevron_left</span>
+      </button>
+      <button class="yt-chrome-btn" id="yt-go-fwd" title="Browser Forward (RB)">
+        <span class="icon">chevron_right</span>
+      </button>
+      <div class="yt-chrome-spacer"></div>
+      <button class="yt-chrome-btn yt-shortcut" id="yt-btn-home">
+        <span class="icon">home</span><span class="yt-chrome-label">Home</span>
+      </button>
+      <button class="yt-chrome-btn yt-shortcut" id="yt-btn-shorts">
+        <span class="icon">smartphone</span><span class="yt-chrome-label">Shorts</span>
+      </button>
+      <button class="yt-chrome-btn yt-shortcut" id="yt-btn-subs">
+        <span class="icon">subscriptions</span><span class="yt-chrome-label">Subs</span>
+      </button>
+      <div class="yt-chrome-divider"></div>
+      <button class="yt-chrome-btn yt-shortcut" id="yt-btn-search">
+        <span class="icon">search</span><span class="yt-chrome-label">Search</span>
+      </button>
+    </div>
+    <!-- Full YouTube in a webview — real session, login, Shorts, everything -->
+    <webview
+      id="ytWebview"
+      src="https://www.youtube.com"
+      partition="persist:youtube"
+      useragent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+      allowpopups
+    ></webview>
+  </div>
+
+  <!-- STEAM panel -->
+  <div class="panel" id="panel-steam">
+    <button class="panel-back" id="back-steam"><span class="icon">arrow_back</span> Back</button>
+    <div class="panel-header">
+      <img class="panel-brand steam-panel-logo" src="https://upload.wikimedia.org/wikipedia/commons/8/83/Steam_icon_logo.svg" alt="Steam" />
+      <h2>Steam</h2>
+    </div>
+    <!-- Loading / empty states -->
+    <div class="apps-loading" id="steamLoading">
+      <span class="icon spin">progress_activity</span> Loading library…
+    </div>
+    <div class="apps-loading" id="steamEmpty" style="display:none">
+      <span class="icon">sports_esports</span>
+      <span>No installed games found.<br>Make sure Steam is installed at /Applications/Steam.app</span>
+    </div>
+    <!-- Game grid -->
+    <div class="steam-game-grid" id="steamGameGrid"></div>
+  </div>
+
+  <!-- APPS panel -->
+  <div class="panel" id="panel-apps">
+    <button class="panel-back" id="back-apps"><span class="icon">arrow_back</span> Back</button>
+    <div class="apps-panel-inner">
+      <div class="apps-loading" id="appsLoading">
+        <span class="icon spin">progress_activity</span> Scanning applications…
+      </div>
+      <div class="apps-icon-grid" id="appsGrid"></div>
+    </div>
+  </div>
+
+  <!-- SETTINGS panel — redesigned -->
+  <div class="panel" id="panel-settings">
+
+    <div class="settings-topbar">
+      <button class="panel-back" id="back-settings"><span class="icon">arrow_back</span> Back</button>
+      <span class="settings-topbar-title">Settings</span>
+    </div>
+
+    <div class="settings-layout">
+
+      <!-- Left nav -->
+      <nav class="settings-nav">
+        <div class="settings-nav-item active" data-page="controller">
+          <span class="icon">gamepad</span> Controller
+        </div>
+        <div class="settings-nav-item" data-page="audio">
+          <span class="icon">volume_up</span> Audio
+        </div>
+        <div class="settings-nav-sep"></div>
+        <div class="settings-nav-item" data-page="appearance">
+          <span class="icon">palette</span> Appearance
+        </div>
+        <div class="settings-nav-item" data-page="display">
+          <span class="icon">monitor</span> Display
+        </div>
+        <div class="settings-nav-sep"></div>
+        <div class="settings-nav-item" data-page="about">
+          <span class="icon">info</span> About
+        </div>
+      </nav>
+
+      <!-- Right pages -->
+      <div class="settings-content">
+
+        <!-- CONTROLLER PAGE -->
+        <div class="settings-page active" id="page-controller">
+          <div class="settings-page-title">Controller</div>
+          <div class="settings-page-desc">Manage your connected gamepad and input settings.</div>
+
+          <div class="settings-card">
+            <div class="setting-row">
+              <div class="sr-icon-wrap"><span class="icon">gamepad</span></div>
+              <div class="sr-text">
+                <div class="sr-label">Connected Device</div>
+                <div class="sr-hint">Plug in a gamepad to get started</div>
+              </div>
+              <span class="sr-value accent" id="settingController">Detecting…</span>
+            </div>
+            <div class="setting-row">
+              <div class="sr-icon-wrap"><span class="icon">adjust</span></div>
+              <div class="sr-text">
+                <div class="sr-label">Stick Deadzone</div>
+                <div class="sr-hint">Ignore small stick movements below this threshold</div>
+              </div>
+              <div class="deadzone-wrap">
+                <input type="range" class="deadzone-slider" id="deadzoneSlider" min="0" max="50" value="18" />
+                <span class="deadzone-val" id="deadzoneVal">0.18</span>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div class="sr-icon-wrap"><span class="icon">vibration</span></div>
+              <div class="sr-text">
+                <div class="sr-label">Haptic Feedback</div>
+                <div class="sr-hint">Vibrate on navigation events</div>
+              </div>
+              <div class="toggle on" id="hapticToggle"><div class="toggle-thumb"></div></div>
+            </div>
+            <div class="setting-row">
+              <div class="sr-icon-wrap"><span class="icon">speed</span></div>
+              <div class="sr-text">
+                <div class="sr-label">Repeat Delay</div>
+                <div class="sr-hint">Time before held direction repeats</div>
+              </div>
+              <span class="sr-value">400 ms</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- AUDIO PAGE -->
+        <div class="settings-page" id="page-audio">
+          <div class="settings-page-title">Audio</div>
+          <div class="settings-page-desc">System volume and audio output controls.</div>
+
+          <div class="settings-card">
+            <div class="setting-row">
+              <div class="sr-icon-wrap"><span class="icon">volume_up</span></div>
+              <div class="sr-text">
+                <div class="sr-label">System Volume</div>
+              </div>
+              <div class="vol-ctrl">
+                <button class="vol-step" id="volDown"><span class="icon">remove</span></button>
+                <div class="vol-track"><div class="vol-track-fill" id="settingVolFill"></div></div>
+                <button class="vol-step" id="volUp"><span class="icon">add</span></button>
+                <span class="sr-value accent" id="settingVolLabel">--</span>
+              </div>
+            </div>
+            <div class="setting-row" id="muteRow">
+              <div class="sr-icon-wrap"><span class="icon">volume_off</span></div>
+              <div class="sr-text">
+                <div class="sr-label">Mute</div>
+                <div class="sr-hint">Silence all system audio</div>
+              </div>
+              <div class="toggle" id="muteToggle"><div class="toggle-thumb"></div></div>
+            </div>
+            <div class="setting-row">
+              <div class="sr-icon-wrap"><span class="icon">hearing</span></div>
+              <div class="sr-text">
+                <div class="sr-label">Audio Output</div>
+                <div class="sr-hint">System default</div>
+              </div>
+              <span class="sr-value">Default <span class="icon sr-chevron">chevron_right</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- APPEARANCE PAGE -->
+        <div class="settings-page" id="page-appearance">
+          <div class="settings-page-title">Appearance</div>
+          <div class="settings-page-desc">Customize the look and feel of Axis OS.</div>
+
+          <div class="settings-card">
+            <div class="setting-row" style="flex-direction:column; align-items:flex-start; gap:12px;">
+              <div style="display:flex;align-items:center;gap:14px;width:100%">
+                <div class="sr-icon-wrap"><span class="icon">palette</span></div>
+                <div class="sr-text"><div class="sr-label">Accent Color</div></div>
+              </div>
+              <div class="theme-grid" id="themeSwatches" style="width:100%;padding:0 0 4px;">
+                <button class="theme-swatch-btn active" data-theme="cyan">
+                  <div class="theme-dot" style="background:#1ec8c8"></div>
+                  <span class="theme-label">Cyan</span>
+                </button>
+                <button class="theme-swatch-btn" data-theme="violet">
+                  <div class="theme-dot" style="background:#a78bfa"></div>
+                  <span class="theme-label">Violet</span>
+                </button>
+                <button class="theme-swatch-btn" data-theme="rose">
+                  <div class="theme-dot" style="background:#fb7185"></div>
+                  <span class="theme-label">Rose</span>
+                </button>
+                <button class="theme-swatch-btn" data-theme="amber">
+                  <div class="theme-dot" style="background:#fbbf24"></div>
+                  <span class="theme-label">Amber</span>
+                </button>
+                <button class="theme-swatch-btn" data-theme="emerald">
+                  <div class="theme-dot" style="background:#34d399"></div>
+                  <span class="theme-label">Emerald</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <div class="setting-row">
+              <div class="sr-icon-wrap"><span class="icon">animation</span></div>
+              <div class="sr-text">
+                <div class="sr-label">Animations</div>
+                <div class="sr-hint">Carousel transitions and effects</div>
+              </div>
+              <div class="toggle on" id="animToggle"><div class="toggle-thumb"></div></div>
+            </div>
+            <div class="setting-row">
+              <div class="sr-icon-wrap"><span class="icon">blur_on</span></div>
+              <div class="sr-text">
+                <div class="sr-label">Background Particles</div>
+                <div class="sr-hint">Ambient particle effect</div>
+              </div>
+              <div class="toggle on" id="particleToggle"><div class="toggle-thumb"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DISPLAY PAGE -->
+        <div class="settings-page" id="page-display">
+          <div class="settings-page-title">Display</div>
+          <div class="settings-page-desc">Screen and interface layout preferences.</div>
+
+          <div class="settings-card">
+            <div class="setting-row">
+              <div class="sr-icon-wrap"><span class="icon">brightness_high</span></div>
+              <div class="sr-text">
+                <div class="sr-label">Overscan Correction</div>
+                <div class="sr-hint">Shrink UI edges for older TVs</div>
+              </div>
+              <div class="toggle" id="overscanToggle"><div class="toggle-thumb"></div></div>
+            </div>
+            <div class="setting-row">
+              <div class="sr-icon-wrap"><span class="icon">aspect_ratio</span></div>
+              <div class="sr-text">
+                <div class="sr-label">Resolution</div>
+                <div class="sr-hint">Auto-detected from display</div>
+              </div>
+              <span class="sr-value">Auto</span>
+            </div>
+            <div class="setting-row">
+              <div class="sr-icon-wrap"><span class="icon">dark_mode</span></div>
+              <div class="sr-text">
+                <div class="sr-label">Always Dark</div>
+                <div class="sr-hint">Axis OS is always in dark mode</div>
+              </div>
+              <div class="toggle on" style="opacity:0.4; pointer-events:none"><div class="toggle-thumb" style="transform:translateX(18px)"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ABOUT PAGE -->
+        <div class="settings-page" id="page-about">
+          <div class="settings-page-title">About</div>
+          <div class="settings-page-desc">System information and version details.</div>
+
+          <div class="settings-card">
+            <div class="about-hero">
+              <div class="about-logo-icon"><span class="icon">deployed_code</span></div>
+              <div>
+                <div class="about-name">Axis OS</div>
+                <div class="about-version">Version 0.4.0 — Development Build</div>
+                <div class="about-platform">macOS · Electron · Chromium</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <div class="setting-row">
+              <div class="sr-icon-wrap"><span class="icon">code</span></div>
+              <div class="sr-text"><div class="sr-label">Built with</div></div>
+              <span class="sr-value">Electron + Vanilla JS</span>
+            </div>
+            <div class="setting-row">
+              <div class="sr-icon-wrap"><span class="icon">memory</span></div>
+              <div class="sr-text"><div class="sr-label">Platform</div></div>
+              <span class="sr-value">macOS (cross-platform soon)</span>
+            </div>
+            <div class="setting-row">
+              <div class="sr-icon-wrap"><span class="icon">update</span></div>
+              <div class="sr-text"><div class="sr-label">Check for Updates</div></div>
+              <span class="sr-value" style="color:var(--accent)">Up to date <span class="icon sr-chevron">check_circle</span></span>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /.settings-content -->
+    </div><!-- /.settings-layout -->
+  </div><!-- /#panel-settings -->
+
+  <!-- On-screen keyboard -->
+  <div class="osk-overlay" id="oskOverlay">
+    <div class="osk">
+      <div class="osk-preview" id="oskPreview"></div>
+      <div class="osk-keys" id="oskKeys"></div>
+      <div class="osk-actions">
+        <button class="osk-action-btn" id="oskSpace"><span class="icon">space_bar</span> Space</button>
+        <button class="osk-action-btn" id="oskBackspace"><span class="icon">backspace</span></button>
+        <button class="osk-action-btn osk-done" id="oskDone"><span class="icon">check</span> Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HUD — default mode -->
+  <div class="hud" id="hud-default">
+    <span class="hud-btn"><span class="hud-circle a">A</span> Select</span>
+    <span class="hud-btn"><span class="hud-circle b">B</span> Back</span>
+    <span class="hud-btn"><span class="hud-circle lb">LB</span> <span class="hud-circle rb">RB</span> Browse</span>
+    <span class="hud-btn"><span class="hud-circle y">Y</span> Mute</span>
+    <span class="hud-sep"></span>
+    <span class="hud-btn"><span class="icon hud-stick">sports_esports</span> Navigate</span>
+  </div>
+  <!-- HUD — YouTube mode -->
+  <div class="hud hud-hidden" id="hud-youtube">
+    <span class="hud-btn"><span class="hud-circle a">A</span> Click</span>
+    <span class="hud-btn"><span class="hud-circle b">B</span> Exit</span>
+    <span class="hud-btn"><span class="hud-circle lb">LB</span> Back <span class="hud-circle rb">RB</span> Fwd</span>
+    <span class="hud-btn"><span class="hud-circle y">Y</span> Search</span>
+    <span class="hud-sep"></span>
+    <span class="hud-btn"><span class="icon hud-stick">sports_esports</span> Scroll / Tab</span>
+  </div>
+
+  <script src="controller.js"></script>
+  <script src="particles.js"></script>
+  <script src="osk.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

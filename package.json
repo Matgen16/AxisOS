@@ -1,0 +1,12 @@
+{
+  "name": "axis-os",
+  "version": "0.2.0",
+  "description": "Controller-first media launcher OS",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^42.1.0"
+  }
+}
